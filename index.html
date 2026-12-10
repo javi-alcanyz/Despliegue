@@ -3,95 +3,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página Principal</title>
+    <title>Evaluación Anónima de Proyectos Web</title>
     <style>
-        /* Estilos generales */
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            display: flex; /* Coloca la sidebar y el contenido uno al lado del otro */
-            min-height: 100vh;
-        }
-
-        /* Estilos de la barra lateral (Sidebar) */
-        .sidebar {
-            width: 220px;
-            background-color: #2c3e50;
-            color: white;
-            padding: 20px;
+        * {
             box-sizing: border-box;
-        }
-
-        .sidebar h2 {
-            font-size: 1.2rem;
-            border-bottom: 1px solid #465c71;
-            padding-bottom: 10px;
-            margin-top: 0;
-        }
-
-        .sidebar ul {
-            list-style: none;
+            margin: 0;
             padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
-        .sidebar ul li {
-            margin: 15px 0;
+        body {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #1e1e2e;
         }
 
-        .sidebar ul li a {
-            color: #ecf0f1;
-            text-decoration: none;
-            font-size: 1rem;
-            display: block;
-            padding: 8px;
-            border-radius: 4px;
-            transition: background 0.3s;
+        /* Barra superior de control para los jueces */
+        header {
+            background-color: #181825;
+            color: #ffffff;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #313244;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            z-index: 10;
         }
 
-        .sidebar ul li a:hover {
-            background-color: #34495e;
+        .controles {
+            display: flex;
+            align-items: center;
+            gap: 15px;
         }
 
-        /* Estilos del contenido principal */
-        .main-content {
-            flex: 1; /* Ocupa el resto del espacio disponible */
-            padding: 40px;
-            background-color: #f9f9f9;
-        }
-
-        .main-content h1 {
-            color: #2c3e50;
-            margin-top: 0;
-        }
-
-        .main-content p {
-            color: #555;
-            line-height: 1.6;
+        .titulo {
+            font-weight: 700;
             font-size: 1.1rem;
-            max-width: 700px;
+            color: #cdd6f4;
+        }
+
+        select {
+            padding: 8px 16px;
+            font-size: 1rem;
+            border-radius: 6px;
+            border: 1px solid #45475a;
+            background-color: #313244;
+            color: #ffffff;
+            cursor: pointer;
+            outline: none;
+            font-weight: 600;
+        }
+
+        select:hover {
+            border-color: #89b4fa;
+        }
+
+        .btn-nav {
+            background-color: #45475a;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-nav:hover {
+            background-color: #585b70;
+        }
+
+        .btn-votar {
+            background-color: #a6e3a1;
+            color: #11111b;
+            text-decoration: none;
+            padding: 9px 18px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: transform 0.1s, background 0.2s;
+        }
+
+        .btn-votar:hover {
+            background-color: #94e2d5;
+            transform: scale(1.02);
+        }
+
+        /* Contenedor de la web del alumno */
+        iframe {
+            flex-grow: 1;
+            width: 100%;
+            border: none;
+            background-color: #ffffff;
         }
     </style>
 </head>
 <body>
 
-    <!-- Barra lateral con enlaces relativos a la misma carpeta -->
-    <nav class="sidebar">
-        <h2>Menú</h2>
-        <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="servicios.html">Servicios</a></li>
-            <li><a href="nosotros.html">Sobre Nosotros</a></li>
-            <li><a href="contacto.html">Contacto</a></li>
-        </ul>
-    </nav>
+    <header>
+        <div class="controles">
+            <span class="titulo">🏆 Panel de Jurado:</span>
+            <button class="btn-nav" onclick="cambiarProyecto(-1)">◀ Anterior</button>
 
-    <!-- Contenido principal -->
-    <main class="main-content">
-        <h1>Bienvenido a mi sitio web</h1>
-        <p>
-            ¡Hola! Esta es la página principal de nuestro proyecto. Utiliza el menú lateral de la izquierda para navegar por las diferentes secciones del sitio y conocer más sobre lo que ofrecemos.
-        </p>
-    </main>
+            <select id="selector-proyectos" onchange="cargarWeb()">
+                <option value="0">Proyecto 01</option>
+                <option value="1">Proyecto 02</option>
+                <option value="2">Proyecto 03</option>
+                <option value="3">Proyecto 04</option>
+                <option value="4">Proyecto 05</option>
+                <option value="5">Proyecto 06</option>
+                <option value="6">Proyecto 07</option>
+                <option value="7">Proyecto 08</option>
+                <option value="8">Proyecto 09</option>
+                <option value="9">Proyecto 10</option>
+                <option value="10">Proyecto 11</option>
+                <option value="11">Proyecto 12</option>
+            </select>
+
+            <button class="btn-nav" onclick="cambiarProyecto(1)">Siguiente ▶</button>
+        </div>
+
+        <!-- AQUÍ DEBES PONER EL ENLACE A TU FORMULARIO DE GOOGLE -->
+        <a href="https://google.com" target="_blank" class="btn-votar">📝 Abrir Formulario de Votación</a>
+    </header>
+
+    <iframe id="visor-web" src="" title="Visor de Proyecto Anónimo"></iframe>
+
+    <script>
+        // Lista de enlaces ocultos tras los números de proyecto
+        const enlaces = [
+                    "https://github.com/Manu0458/web/upload/main",
+
+                    "https://felipe-034.github.io/futuro/",
+
+                    "https://ericsanchezpardo-smr.github.io/Web-en-SER/",
+
+                    "https://neutraal1.github.io/haiga/",
+
+                    "https://xfons897.github.io/Prueba-Servicios-Red/",
+
+                    "https://luisdetrueno.github.io/Olaolapasapasa/",
+
+                    "https://nereaat.github.io/Servicios-en-Red/",
+
+                    "https://hugojimort-prog.github.io/Despliegue/",
+
+                    "https://elcibor.github.io/Servicios-en-Red/",
+
+                    "https://garrilinaluis-prog.github.io/Clase-Servicios/",
+
+                    "https://insanetatsu.github.io/Servicios-en-red/",
+
+                    "https://calvooooooo.github.io/REPOSITORIO-SER/"
+        ];
+
+        const selector = document.getElementById('selector-proyectos');
+        const visor = document.getElementById('visor-web');
+
+        function cargarWeb() {
+            const indice = selector.value;
+            visor.src = enlaces[indice];
+        }
+
+        function cambiarProyecto(direccion) {
+            let nuevoIndice = parseInt(selector.value) + direccion;
+            if (nuevoIndice >= 0 && nuevoIndice < enlaces.length) {
+                selector.value = nuevoIndice;
+                cargarWeb();
+            }
+        }
+
+        // Cargar el Proyecto 01 automáticamente al abrir la página
+        window.onload = cargarWeb;
+    </script>
 
 </body>
 </html>
